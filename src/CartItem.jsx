@@ -9,8 +9,9 @@ const CartItem = ({ onContinueShopping }) => {
 
   // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
+    //console.log(JSON.stringify(cart));
     cart.reduce((total, cartItem) => {
-        total += parseFloat(cartItem.cost) * cartItem.quantity;
+        total += parseFloat(cartItem.cost.substring(1)) * cartItem.quantity;
     }, 0);
   };
 
@@ -32,11 +33,13 @@ const CartItem = ({ onContinueShopping }) => {
   };
 
   const handleRemove = (item) => {
-    dispatch(removeItem({name: item.name}));
+    dispatch(removeItem(item.name));
   };
 
   // Calculate total cost based on quantity for an item
   const calculateTotalCost = (item) => {
+    console.log("Current Item " + JSON.stringify(item));
+
     return parseFloat(item.cost.substring(1)) * item.quantity;
   };
 
